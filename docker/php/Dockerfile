@@ -1,4 +1,4 @@
-FROM php:8.5-fpm
+FROM php:8.6-fpm
 
 # Install Composer
 # see https://medium.com/@othillo/adding-composer-to-php-docker-images-using-multi-stage-builds-2a10967ae6c1
@@ -11,7 +11,7 @@ COPY --from=ghcr.io/mlocati/php-extension-installer:2.12 /usr/bin/install-php-ex
 RUN apt-get update && apt-get install --yes git zip
 
 # PHP Extensions
-RUN install-php-extensions pdo pdo_mysql mongodb
+RUN install-php-extensions mbstring pdo pdo_mysql mongodb
 
 # Env vars
 ENV COMPOSER_ALLOW_SUPERUSER 1
